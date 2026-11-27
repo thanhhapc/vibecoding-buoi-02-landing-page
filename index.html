@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tư vấn Xanh - tư vấn phù hợp, dễ hiểu và tiết kiệm thời gian cho chủ cửa hàng nhỏ.">
+  <meta name="description" content="Tư vấn Xanh giúp cửa hàng nhỏ chọn giải pháp chuyển đổi số phù hợp, dễ hiểu và tiết kiệm thời gian.">
   <title>Tư vấn Xanh</title>
   <style>
     :root {
@@ -119,15 +119,6 @@
     .button:hover {
       background: var(--green-900);
       border-color: var(--green-900);
-    }
-
-    .button-outline {
-      color: var(--green-900);
-      background: var(--white);
-    }
-
-    .button-outline:hover {
-      color: var(--white);
     }
 
     .hero {
@@ -315,23 +306,35 @@
       resize: vertical;
     }
 
-    input:focus,
-    textarea:focus,
-    a:focus,
-    button:focus {
-      outline: 3px solid #2563eb;
-      outline-offset: 3px;
-    }
-
     .form-card .button {
       width: 100%;
     }
 
-    .form-status {
-      min-height: 24px;
+    .form-note {
       margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-contact p {
+      overflow-wrap: anywhere;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 3px;
+    }
+
+    input,
+    textarea {
+      min-width: 0;
+    }
+
+    .form-note strong {
       color: var(--green-900);
-      font-weight: 800;
     }
 
     .site-footer {
@@ -359,8 +362,10 @@
 
     @media (max-width: 780px) {
       .header-inner {
-        min-height: 64px;
-        gap: 12px;
+        min-height: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-block: 10px;
       }
 
       .brand {
@@ -368,17 +373,20 @@
       }
 
       .main-nav {
-        gap: 10px;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        margin-left: 0;
       }
 
       .main-nav a:not(.button) {
-        display: none;
+        font-size: 13px;
       }
 
       .main-nav .button {
-        min-height: 44px;
-        padding: 8px 12px;
-        font-size: 14px;
+        min-height: 40px;
+        padding: 6px 9px;
+        font-size: 12px;
       }
 
       .hero-inner {
@@ -456,7 +464,7 @@
       <div class="container hero-inner">
         <div>
           <h1 id="hero-title">Tư vấn rõ ràng cho cửa hàng của bạn</h1>
-          <p class="hero-copy">Chúng tôi giúp bạn hiểu nhu cầu, lựa chọn giải pháp phù hợp và tiết kiệm thời gian vận hành.</p>
+          <p class="hero-copy">Tìm cách ứng dụng công nghệ phù hợp với cửa hàng của bạn — dễ hiểu, thiết thực và không mất nhiều thời gian.</p>
           <a class="button" href="#dang-ky">Đăng ký tư vấn</a>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -476,7 +484,7 @@
       <div class="container">
         <div class="section-heading">
           <h2 id="benefit-title">Giải pháp hữu ích, không rườm rà</h2>
-          <p>Mọi lời tư vấn đều tập trung vào việc bạn thực sự cần.</p>
+          <p>Chuyển đổi số bắt đầu từ những cải tiến vừa sức, theo đúng nhu cầu của cửa hàng.</p>
         </div>
         <div class="benefit-grid">
           <article class="card">
@@ -487,12 +495,12 @@
           <article class="card">
             <div class="card-icon" aria-hidden="true">2</div>
             <h3>Đúng nhu cầu</h3>
-            <p>Đề xuất dựa trên quy mô, mục tiêu và tình trạng cửa hàng.</p>
+            <p>Chọn công cụ số phù hợp với quy mô, mục tiêu và cách bạn đang kinh doanh.</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">3</div>
             <h3>Tiết kiệm thời gian</h3>
-            <p>Rút gọn các bước trao đổi để bạn nhanh chóng có hướng đi.</p>
+            <p>Tập trung vào những thay đổi thiết thực, không làm gián đoạn việc bán hàng.</p>
           </article>
         </div>
       </div>
@@ -528,7 +536,7 @@
       <div class="container cta-grid">
         <div class="cta-copy">
           <h2>Sẵn sàng tìm giải pháp phù hợp?</h2>
-          <p>Điền form minh họa bên cạnh để mô phỏng việc đăng ký tư vấn.</p>
+          <p>Cho chúng tôi biết cửa hàng đang cần gì để bắt đầu tìm hướng chuyển đổi số phù hợp.</p>
         </div>
 
         <form class="form-card" id="consultation-form">
@@ -545,8 +553,8 @@
             <label for="need">Nhu cầu</label>
             <textarea id="need" name="need" required></textarea>
           </div>
-          <button class="button" type="submit">Gửi yêu cầu</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="button" type="button">Gửi yêu cầu</button>
+          <p class="form-note"><strong>Lưu ý:</strong> Form minh họa, thông tin không được gửi hoặc lưu.</p>
         </form>
       </div>
     </section>
@@ -556,23 +564,14 @@
     <div class="container footer-inner">
       <div>
         <strong>Tư vấn Xanh</strong>
-        <p>Giải pháp tư vấn cho cửa hàng nhỏ.</p>
+        <p>Tư vấn chuyển đổi số cho cửa hàng nhỏ.</p>
       </div>
       <div class="footer-contact">
-        <p><strong>Email:</strong> lienhe@tuvanxanh.vn</p>
+        <p><strong>Email:</strong> lienhe@example.com</p>
         <p><strong>Điện thoại:</strong> (028) 1234 5678</p>
       </div>
     </div>
   </footer>
 
-  <script>
-    const form = document.getElementById("consultation-form");
-    const status = document.getElementById("form-status");
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      status.textContent = "Cảm ơn bạn! Đây là form minh họa, dữ liệu chưa được gửi đi.";
-    });
-  </script>
 </body>
 </html>
